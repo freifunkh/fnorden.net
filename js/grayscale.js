@@ -44,10 +44,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Closes the Responsive Menu on Menu Item Click
+    // Only close the menu when Bootstrap displays the toggler.
+    const toggler = document.querySelector(".navbar-toggler");
     menuItems.forEach((item) => {
         item.addEventListener("click", function () {
-            document.querySelector(".navbar-toggler").click();
+            if (getComputedStyle(toggler).display !== "none") {
+                toggler.click();
+            }
         });
     });
 });
